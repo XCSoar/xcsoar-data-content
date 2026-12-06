@@ -407,6 +407,21 @@ def json_uri(json_filename: Path) -> str:
     return data["uri"]
 
 
+def json_comment(json_filename: Path) -> str:
+    """Return the value of json_filename's "comment" key, if any."""
+    if json_filename.suffix.lower() != ".json":
+        json_filename = json_filename.with_suffix(".json")
+
+    if json_filename.exists():
+        try:
+            with json_filename.open() as f:
+                data = json.load(f)
+            return data.get("comment", "")
+        except (OSError, json.JSONDecodeError):
+            return ""
+    return ""
+
+
 def json_description(json_filename: Path) -> str:
     """Return the value of json_filename's "description" key."""
     if json_filename.suffix.lower() != ".json":
@@ -455,6 +470,9 @@ def generate_remote(data_dir: Path, out_content_dir: Path = None) -> str:
         for geo in sorted(xcs_type.iterdir()):
             rv += f"\n# Data location: {data_dir.name}, type: {xcs_type.name}, geography: {geo.name}.\n"
             for datafile in sorted(geo.iterdir()):
+                comment = json_comment(datafile)
+                if comment:
+                    rv += f"\n# {comment}\n"
                 rv += f"""
 name={datafile.stem}
 uri={json_uri(datafile)}
