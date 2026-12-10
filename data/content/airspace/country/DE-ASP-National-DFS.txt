@@ -1,8 +1,8 @@
 * Airspace Germany
 *
 * Source: DFS Deutsche Flugsicherung GmbH, https://aip.dfs.de/datasets/
-* Data set: ED Airspace StrokedBorders (AIXM 5.1.1), effective 2026-10-29,
-*   published 2026-10-01, ED_Airspace_StrokedBorders_2026-10-01_2026-10-29_revision.xml
+* Data set: ED Airspace StrokedBorders (AIXM 5.1.1), effective 2026-11-26,
+*   published 2026-10-29, ED_Airspace_StrokedBorders_2026-10-29_2026-11-26_revision.xml
 * Licence: CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
 *   (c) DFS Deutsche Flugsicherung GmbH
 *
